@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 175" width="720" height="175">
+
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", sans-serif; fill: #1e293b; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .title { font-size: 14px; font-weight: 700; fill: #0f172a; }
+    .label { font-size: 12px; fill: #334155; }
+    .small { font-size: 11px; fill: #475569; }
+    .accent { fill: #2563eb; font-weight: 600; }
+    .green { fill: #15803d; font-weight: 600; }
+    .red { fill: #dc2626; font-weight: 600; }
+    .amber { fill: #b45309; font-weight: 600; }
+  </style>
+
+  <rect x="1" y="1" width="718" height="173" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="24" y="28" class="title">独立看门狗（IWDG1）：32 kHz LSI 递减计数，超时未喂狗即触发硬件复位</text>
+  <line x1="65" y1="45" x2="65" y2="140" stroke="#475569" stroke-width="1.5"/>
+  <line x1="65" y1="140" x2="680" y2="140" stroke="#475569" stroke-width="1.5"/>
+  <text x="58" y="60" text-anchor="end" class="small mono">RLR</text>
+  <text x="58" y="143" text-anchor="end" class="small mono">0</text>
+  <!-- Normal feeding (green) -->
+  <polyline points="75,56 170,96 170,56 265,96 265,56 360,96 360,56" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+  <text x="170" y="114" text-anchor="middle" class="small green">pet()</text>
+  <text x="265" y="114" text-anchor="middle" class="small green">pet()</text>
+  <text x="360" y="114" text-anchor="middle" class="small green">pet()</text>
+  <text x="215" y="158" text-anchor="middle" class="small green">正常按期喂狗：计数器不断重载，系统健康运行</text>
+
+  <!-- Fault & reset (red) -->
+  <polyline points="360,56 560,140" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+  <circle cx="560" cy="140" r="5" fill="#dc2626"/>
+  <text x="560" y="118" text-anchor="middle" class="small red">归零 → 硬件强制复位 MCU！</text>
+  <text x="515" y="158" text-anchor="middle" class="small red">死循环停止喂狗（满 2 秒）</text>
+
+</svg>

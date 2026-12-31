@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 190" width="720" height="190">
+
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", sans-serif; fill: #1e293b; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .title { font-size: 14px; font-weight: 700; fill: #0f172a; }
+    .label { font-size: 12px; fill: #334155; }
+    .small { font-size: 11px; fill: #475569; }
+    .accent { fill: #2563eb; font-weight: 600; }
+    .green { fill: #15803d; font-weight: 600; }
+    .red { fill: #dc2626; font-weight: 600; }
+    .amber { fill: #b45309; font-weight: 600; }
+  </style>
+
+  <rect x="1" y="1" width="718" height="188" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="24" y="28" class="title">短按 vs 长按时序判定（低电平有效 PA15，长按阈值 800 ms）</text>
+  <!-- Short press -->
+  <text x="24" y="64" class="label green">短按（800 ms 内松开）</text>
+  <polyline points="180,52 240,52 240,86 380,86 380,52 670,52" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+  <line x1="470" y1="44" x2="470" y2="92" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+  <text x="240" y="102" text-anchor="middle" class="small">按下</text>
+  <text x="380" y="102" text-anchor="middle" class="small green">松开先到 → Press::Short</text>
+  <text x="470" y="42" text-anchor="middle" class="small">800 ms</text>
+
+  <!-- Long press -->
+  <text x="24" y="144" class="label amber">长按（达 800 ms 未松）</text>
+  <polyline points="180,132 240,132 240,166 575,166 575,132 670,132" fill="none" stroke="#d97706" stroke-width="2.5"/>
+  <line x1="470" y1="122" x2="470" y2="174" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="240" y="182" text-anchor="middle" class="small">按下</text>
+  <text x="470" y="182" text-anchor="middle" class="small red">800 ms 先到 → Press::Long</text>
+  <text x="595" y="182" text-anchor="middle" class="small amber">等松手后结束本轮</text>
+
+</svg>

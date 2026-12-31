@@ -1,0 +1,15 @@
+[build]
+# Cortex-M7F（STM32H723VGT6 内核，带硬件浮点单元）
+target = "thumbv7em-none-eabihf"
+
+[target.thumbv7em-none-eabihf]
+# cargo run = 编译 + 通过 probe-rs（DAPLink / CMSIS-DAP）烧录 + 终端显示 defmt 日志
+runner = "probe-rs run --chip STM32H723VGTx"
+rustflags = [
+    "-C", "link-arg=--nmagic",
+    "-C", "link-arg=-Tlink.x",
+    "-C", "link-arg=-Tdefmt.x",
+]
+
+[env]
+DEFMT_LOG = "info"

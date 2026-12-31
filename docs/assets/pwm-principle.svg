@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" width="720" height="270">
+
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", sans-serif; fill: #1e293b; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .title { font-size: 14px; font-weight: 700; fill: #0f172a; }
+    .label { font-size: 12px; fill: #334155; }
+    .small { font-size: 11px; fill: #475569; }
+    .accent { fill: #2563eb; font-weight: 600; }
+    .green { fill: #15803d; font-weight: 600; }
+    .red { fill: #dc2626; font-weight: 600; }
+    .amber { fill: #b45309; font-weight: 600; }
+  </style>
+
+  <rect x="1" y="1" width="718" height="268" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="24" y="28" class="title">硬件定时器产生 PWM：计数器 CNT 锯齿递增并与比较值 CCR 实时比较</text>
+  <!-- Upper plot: CNT sawtooth -->
+  <line x1="80" y1="45" x2="80" y2="145" stroke="#475569" stroke-width="1.5"/>
+  <line x1="80" y1="145" x2="680" y2="145" stroke="#475569" stroke-width="1.5"/>
+  <text x="72" y="58" text-anchor="end" class="small">ARR (上限)</text>
+  <text x="72" y="106" text-anchor="end" class="small red">CCR (比较值)</text>
+  <text x="72" y="148" text-anchor="end" class="small">0</text>
+  <!-- ARR dashed -->
+  <line x1="80" y1="55" x2="670" y2="55" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+  <!-- CCR red dashed (40% duty -> y = 145 - 0.4*90 = 109) -->
+  <line x1="80" y1="109" x2="670" y2="109" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <!-- 3 sawtooth periods: 80..260, 260..440, 440..620 (width 180 each; 40% = 72px) -->
+  <polyline points="80,145 260,55 260,145 440,55 440,145 620,55 620,145" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+  <!-- Vertical guide lines at crossings -->
+  <line x1="152" y1="109" x2="152" y2="225" stroke="#fca5a5" stroke-dasharray="3 3"/>
+  <line x1="260" y1="55" x2="260" y2="225" stroke="#cbd5e1" stroke-dasharray="3 3"/>
+  <line x1="332" y1="109" x2="332" y2="225" stroke="#fca5a5" stroke-dasharray="3 3"/>
+  <line x1="440" y1="55" x2="440" y2="225" stroke="#cbd5e1" stroke-dasharray="3 3"/>
+  <line x1="512" y1="109" x2="512" y2="225" stroke="#fca5a5" stroke-dasharray="3 3"/>
+  <line x1="620" y1="55" x2="620" y2="225" stroke="#cbd5e1" stroke-dasharray="3 3"/>
+
+  <!-- Lower plot: PWM square wave -->
+  <text x="72" y="182" text-anchor="end" class="small green">3.3V (高)</text>
+  <text x="72" y="224" text-anchor="end" class="small">0V (低)</text>
+  <line x1="80" y1="222" x2="680" y2="222" stroke="#94a3b8" stroke-width="1"/>
+  <polyline points="80,222 80,178 152,178 152,222 260,222 260,178 332,178 332,222 440,222 440,178 512,178 512,222 620,222 620,178 665,178" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+  <!-- Highlight duty + period -->
+  <rect x="81" y="179" width="70" height="42" fill="#22c55e" fill-opacity="0.16"/>
+  <text x="116" y="204" text-anchor="middle" class="small green">CNT &lt; CCR</text>
+  <line x1="80" y1="242" x2="152" y2="242" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="116" y="257" text-anchor="middle" class="small green">高电平 (占空比 40%)</text>
+  <line x1="260" y1="242" x2="440" y2="242" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="350" y="257" text-anchor="middle" class="small accent">一个完整周期 T = 1 / 频率</text>
+
+</svg>

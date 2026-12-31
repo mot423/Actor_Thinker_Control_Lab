@@ -1,2 +1,176 @@
-# Actor_Thinker_Control_Lab
-A 32-level hands-on tutorial for embedded beginners. No fluff, no theory overload, no throwaway code. From lighting the first onboard RGB LED to mastering Rust, STM32H7 peripherals, and Embassy async concurrency, culminating in an independently built multitasking attitude and power monitoring system with closed-loop control.
+# Actor&Thinker 嵌入式入门训练营（Rust + Embassy）
+
+> 作者：[Blackjack200](https://github.com/Blackjack200)、[mot423](https://github.com/mot423)  
+> 硬件平台：**达妙 DM-MC-Board02（STM32H723VGT6）** + **DAPLink** ｜ 框架：**[Embassy](https://embassy.dev)**（Rust 2024）
+
+面向零基础嵌入式学习者的 **32 关闯关式实战教程**——不灌水、不堆理论、不写过渡玩具代码，从点亮第一颗板载彩灯出发，丝滑打通 Rust 核心语法、STM32H7 全套主流外设与 Embassy 异步并发架构，最终独立构建多任务姿态与电源监控闭环系统。
+
+---
+
+## 为什么这套教程丝滑高效？
+
+| 特色          | 你会获得的体验                                                                                                                             |
+| :---------- | :---------------------------------------------------------------------------------------------------------------------------------- |
+| **闯关式即时反馈** | `Task 00` → `Task 32` 步步解锁，每关聚焦一个核心问题，改完即烧、立刻见灯 / 见波形 / 见日志，全程正反馈                                                                   |
+| **丝滑门槛分级**  | 00–01 章**零外接元件**直接上板学完 Rust 最小集；高门槛概念（所有权、生命周期、执行器、同步原语）拆为 `.1` **选读**，随时可跳、用时回查                                                    |
+| **简洁不绕弯路**  | 摒弃零散科普与重复参数表——借 CubeMX HAL 初始化代码一次看透外设全貌，动手代码直对齐 [Embassy Book](https://embassy.dev/book/) 标准工程成品                                   |
+| **双生态全覆盖**  | 囊括 GPIO / TIM / PWM / 输入捕获与 QEI / EXTI / UART / USB CDC / SPI / I2C / FDCAN / 16 位 ADC / IWDG，同步附 ST HAL（C）对照，兼得现代 Rust 安全与 C 固件阅读力 |
+
+```mermaid
+flowchart LR
+    P1["阶段一 (00–01): 环境与 Rust 核心语法"] --> P2["阶段二 (02–03): 基础外设与异步并发"]
+    P2 --> P3["阶段三 (04–07): 通信、总线与整机闭环"]
+    P3 -.-> P4["二期进阶: 550 MHz / 硬实时 / 电机闭环"]
+```
+
+---
+
+## 30 秒快速开始
+
+1. 克隆仓库，按 [Task 00.0：搭建环境、连接 DAPLink 与首次烧录](docs/00-环境与工程/00.0-环境搭建与首次烧录.md) 装好 Rust 工具链与 `probe-rs`，插好 Type-C 与 DAPLink；
+2. 进入 `template/` 运行第一行烧录命令，看见板载彩灯闪烁与终端日志即正式开局：
+
+```bash
+cd template
+cargo run --bin blinky
+```
+
+### 仓库结构
+
+```text
+Actor_Thinker_Control_Lab/
+├── README.md        本课程总览与通关索引
+├── docs/            全部教程（00–07 章，含 assets/ 矢量图）
+├── hardware/        DM-MC-Board02 使用说明书 V1.1 PDF
+└── template/        开箱即用的 STM32H723 + Embassy 固件模板工程
+```
+
+---
+
+## 闯关总目录（Task 00 – Task 32）
+
+> **类型说明**：`实操` = 动手填空/演练；`选读` = 纯原理与速查（无作业，可按需跳过）；`无骨架` = 脱离填空独立设计检验。
+
+| 阶段 | 章节范围 | 核心通关目标 | 预计耗时 |
+|:--|:--|:--|:--|
+| **阶段一：环境与 Rust 核心语法** | `00` – `01` 章 | 零外接元件跑通烧录、Cargo 工作流与 Rust 最小完整集 | 13–16 h |
+| **阶段二：基础外设与异步并发** | `02` – `03` 章 | GPIO、定时器/PWM/捕获与 QEI、多任务 `.await`、EXTI 与任务协作 | 16–20 h |
+| **阶段三：通信、总线、监控与验收** | `04` – `07` 章 | UART 与 USB CDC、协议单测、Trait 泛型驱动、SPI/I2C/FDCAN、ADC/IWDG 与整机闭环 | 28–34 h |
+
+### 阶段一：环境与 Rust 核心语法（零外接元件）
+
+| 章节 | 关卡 | 主题 | 类型 |
+|:--|:--|:--|:--|
+| `00-环境与工程` | `00.0` | [搭建环境、连接 DAPLink 与首次烧录](docs/00-环境与工程/00.0-环境搭建与首次烧录.md) | 实操 |
+| | `00.1` | [Rust 程序初步、Cargo 工作流与工程目录详解](docs/00-环境与工程/00.1-Cargo工作流与工程目录.md) | 实操 |
+| | `00.2` | [解读 `blinky.rs`、新建固件与编译排错](docs/00-环境与工程/00.2-解读blinky与编译排错.md) | 实操 |
+| `01-Rust核心语法` | `01` | [变量、不可变性与数据类型](docs/01-Rust核心语法/01-变量与数据类型.md) | 实操 |
+| | `02` | [控制流与主循环结构](docs/01-Rust核心语法/02-控制流与主循环.md) | 实操 |
+| | `03` | [函数、表达式返回与异步函数初探](docs/01-Rust核心语法/03-函数与异步初探.md) | 实操 |
+| | `04` | [struct、impl 与带单位的新类型](docs/01-Rust核心语法/04-结构体与带单位新类型.md) | 实操 |
+| | `05` | [enum、模式匹配与穷尽检查](docs/01-Rust核心语法/05-枚举与穷尽匹配.md) | 实操 |
+| | `06.0` | [所有权、借用与外设独占模型](docs/01-Rust核心语法/06.0-所有权与外设独占.md) | 实操 |
+| | `06.1` | [深入理解所有权、借用与切片原理](docs/01-Rust核心语法/06.1-选读-所有权与切片原理.md) | 选读 |
+| | `07.0` | [Option、Result 与“构造成功即合法”](docs/01-Rust核心语法/07.0-Option与Result错误处理.md) | 实操 |
+| | `07.1` | [包、Crate 与模块系统（多文件组织导览）](docs/01-Rust核心语法/07.1-选读-包与模块系统导览.md) | 选读 |
+| | `08.0` | [定长数组、切片与字符串切片](docs/01-Rust核心语法/08.0-数组切片与字符串.md) | 实操 |
+| | `08.1` | [闭包与迭代器链](docs/01-Rust核心语法/08.1-选读-闭包与迭代器链.md) | 选读 |
+| | `09` | [摩尔斯电码发报机](docs/01-Rust核心语法/09-综合-摩尔斯电码发报机.md) | 无骨架 |
+
+### 阶段二：基础外设与异步并发
+
+| 章节 | 关卡 | 主题 | 类型 |
+|:--|:--|:--|:--|
+| `02-GPIO与定时器` | `10` | [GPIO 输出、限流电路与硬件抽象](docs/02-GPIO与定时器/10-GPIO输出与限流电路.md) | 实操 |
+| | `11.0` | [GPIO 输入、上下拉与轮询边沿检测](docs/02-GPIO与定时器/11.0-GPIO输入与轮询消抖.md) | 实操 |
+| | `11.1` | [按键切换闪灯模式](docs/02-GPIO与定时器/11.1-综合-按键切换闪灯模式.md) | 无骨架 |
+| | `12` | [时间抽象（Duration / Instant / Ticker）与逻辑分析仪](docs/02-GPIO与定时器/12-时间抽象与逻辑分析仪.md) | 实操 |
+| | `13` | [PWM 脉宽调制、呼吸灯与蜂鸣器/舵机驱动](docs/02-GPIO与定时器/13-PWM呼吸灯与蜂鸣器舵机.md) | 实操 |
+| | `14` | [硬件定时器进阶——输入捕获与正交编码器（QEI）](docs/02-GPIO与定时器/14-输入捕获与正交编码器.md) | 实操 |
+| `03-异步并发与同步` | `15.0` | [多任务并发与 `.await` 协作式调度](docs/03-异步并发与同步/15.0-多任务并发与await调度.md) | 实操 |
+| | `15.1` | [Embassy 架构全景与执行器工作原理](docs/03-异步并发与同步/15.1-选读-Embassy架构与执行器.md) | 选读 |
+| | `16` | [`join` 与 `select`——组合等待与超时控制](docs/03-异步并发与同步/16-join与select超时控制.md) | 实操 |
+| | `17.0` | [外部中断（EXTI）与中断驱动按键](docs/03-异步并发与同步/17.0-外部中断EXTI与按键.md) | 实操 |
+| | `17.1` | [中断绑定（`bind_interrupts!`）与外设三种驱动模式](docs/03-异步并发与同步/17.1-选读-中断绑定与外设驱动模式.md) | 选读 |
+| | `18` | [短按与长按——事件与时间的分层封装](docs/03-异步并发与同步/18-短按长按与分层封装.md) | 实操 |
+| | `19` | [`Channel`——基于消息队列的任务解耦](docs/03-异步并发与同步/19-Channel消息队列解耦.md) | 实操 |
+| | `20.0` | [`Signal` 与 `Mutex`——通信原语选型](docs/03-异步并发与同步/20.0-Signal与Mutex原语选型.md) | 实操 |
+| | `20.1` | [`embassy-sync` 原语全景、`RawMutex` 选型与外设共享模式](docs/03-异步并发与同步/20.1-选读-embassy-sync全景与外设共享.md) | 选读 |
+
+### 阶段三：通信协议、总线外设、监控与综合实战
+
+| 章节 | 关卡 | 主题 | 类型 |
+|:--|:--|:--|:--|
+| `04-串口与USB` | `21` | [串口发送（UART TX）与协议解码](docs/04-串口与USB/21-串口发送与协议解码.md) | 实操 |
+| | `22` | [串口接收（UART RX）、行缓冲与溢出错处理](docs/04-串口与USB/22-串口接收与行缓冲.md) | 实操 |
+| | `23.0` | [命令协议解析器与主机端单元测试](docs/04-串口与USB/23.0-命令协议解析与主机单测.md) | 实操 |
+| | `23.1` | [多任务串口控制台](docs/04-串口与USB/23.1-综合-多任务串口控制台.md) | 无骨架 |
+| | `24` | [USB 外设与 `embassy-usb` CDC-ACM 虚拟串口](docs/04-串口与USB/24-USB虚拟串口CDC-ACM.md) | 实操 |
+| `05-总线与传感器` | `25.0` | [trait 与泛型最小集](docs/05-总线与传感器/25.0-Trait与泛型最小集.md) | 实操 |
+| | `25.1` | [生命周期原理与 Embassy 签名速查](docs/05-总线与传感器/25.1-选读-生命周期与Embassy签名.md) | 选读 |
+| | `26` | [SPI 总线与板载 BMI088 六轴 IMU 通信](docs/05-总线与传感器/26-SPI总线与板载BMI088.md) | 实操 |
+| | `27` | [编写芯片无关传感器驱动](docs/05-总线与传感器/27-芯片无关传感器驱动.md) | 实操 |
+| | `28` | [I2C 总线——开漏、地址、应答与总线扫描](docs/05-总线与传感器/28-I2C总线与地址扫描.md) | 实操 |
+| | `29` | [CAN / CAN-FD 总线（STM32H7 FDCAN）——差分信号、帧滤波与双路回环自测](docs/05-总线与传感器/29-FDCAN总线与双路自测.md) | 实操 |
+| `06-模拟量与看门狗` | `30` | [STM32H723 16 位 ADC、电位器调光与板载电源电压采集](docs/06-模拟量与看门狗/30-ADC采样与电源电压监测.md) | 实操 |
+| | `31` | [独立看门狗（IWDG）与系统故障自恢复](docs/06-模拟量与看门狗/31-独立看门狗IWDG与自恢复.md) | 实操 |
+| `07-综合项目` | `32` | [综合项目——DM-MC-Board02 姿态与电源监控装置](docs/07-综合项目/32-综合-姿态与电源监控装置.md) | 实操 |
+
+---
+
+## 硬件平台与全程引脚表
+
+### 核心平台与器材
+
+| 项目 | 规格与说明 |
+|:--|:--|
+| **开发板** | 达妙 **DM-MC-Board02**（`STM32H723VGT6`，Cortex-M7F，最高 550 MHz，1 MB Flash / 564 KB RAM，24 MHz 无源晶振，[使用说明书 PDF](hardware/DM-MC-Board02-使用说明书-V1.1.pdf)） |
+| **调试与日志** | **DAPLink（CMSIS-DAP）** + `probe-rs` + `defmt` / `defmt-rtt` |
+| **工具链与框架** | Rust stable（2024 Edition，`thumbv7em-none-eabihf`）；`embassy-stm32 0.6.0` / `executor 0.10.0` / `time 0.5.1` / `sync 0.8.0`（Task 24 追加 `embassy-usb 0.6.0`，核心版本锁定于 `template/Cargo.lock`） |
+| **配套器材** | **00–01 章**：仅需开发板 + DAPLink + Type-C 数据线<br>**02–07 章**：面包板、杜邦线、LED ×2、330 Ω–1 kΩ 电阻、10 kΩ 电位器、入门级逻辑分析仪（24 MHz）；串口若 DAPLink 无 VCP 需另备 3.3 V USB-TTL |
+
+### 全程引脚规划速查
+
+| 用途 | 芯片引脚 / 外设 | 开发板接口与说明 | 首次出现 |
+|:--|:--|:--|:--|
+| SWD 调试 | `PA13` (SWDIO) / `PA14` (SWCLK) | `P1` 4-pin SWD 口（1=3V3, 2=GND, 3=SWCLK, 4=SWDIO） | Task 00 |
+| 板载彩灯 | `PA7` (`SPI6_MOSI`) | 板载 WS2812B（需 Type-C 或 12–24 V 供电） | Task 00 |
+| 外接 LED 1 / PWM | `PA0` (`TIM2_CH1`) | `P11` 排针 CH1（高电平亮 / 呼吸灯 / 舵机） | Task 10 |
+| 板载用户按键 | `PA15` (`EXTI15` / `EXTI15_10`) | 板载 `SW1`（外部上拉 `R61`，按下接地） | Task 11 |
+| 悬空观察引脚 | `PE13` (`TIM1_CH3`) | `P11` 排针 CH4（无外置上下拉） | Task 11 |
+| 板载蜂鸣器 | `PB15` (`TIM12_CH2`) | 板载无源蜂鸣器（典型 4000 Hz） | Task 13 |
+| 输入捕获 / 备用 PWM | `PE9` (`TIM1_CH1`) | `P11` 排针 CH3（与 `PA0` 短接自测输入捕获 / 替换检验） | Task 14 / 32 |
+| 外接 LED 2 / 电位器 | `PA2` (`TIM2_CH3` / `ADC1_INP14`) | `P11` 排针 CH2（双灯实验 / 10 kΩ 电位器） | Task 10 / 30 |
+| 串口 1 (UART) | `PA9` (TX) / `PA10` (RX) | `P10` 3-pin GH1.25（1=GND, 2=TX, 3=RX） | Task 21 |
+| USB 虚拟串口 | `PA11` (`USB_DM`) / `PA12` (`USB_DP`) | 板载 Type-C（`USB_OTG_HS` 内置 FS PHY） | Task 24 |
+| 板载 IMU / I2C | `SPI2` (`PB13/PC1/PC2`, CS `PC0/PC3`) / `I2C2` (`PB10/PB11`) | 板载 BMI088 六轴 IMU / LCD 扩展口 | Task 26 / 28 |
+| CAN / CAN-FD | `FDCAN1` (`PD0/PD1`) / `FDCAN2` (`PB5/PB6`) / `FDCAN3` (`PD12/PD13`) | 板载 3 路 FDCAN（自带 120 Ω 电阻，PHY 需 5 V 供电） | Task 29 |
+| 电源电压监测 | `PC4` (`ADC1_INP4`) | 板载 100 kΩ / 10 kΩ（11 倍分压）监测 XT30 输入电压 | Task 30 |
+| 独立看门狗 | `IWDG1`（片上内置，32 kHz LSI） | 零接线硬件容错复位 | Task 31 |
+
+---
+
+## 通关工作流与工程纪律
+
+- **代码存放**：固件练习统一建在 `template/src/bin/taskNN.rs`（小数点用下划线如 `task11_1.rs`），在 `template/` 下执行 `cargo run --bin taskNN`；硬件无关库（Task 23 `protocol/`、Task 27 `bmi088/`）建在仓库根目录并用 `cargo test` 跑主机单测。
+- **排错习惯**：编译报错优先只看**第一条诊断与 `help` 建议**；每关提交前固定执行 `cargo clippy --bin <name>`（零警告）与 `cargo fmt`。
+- **编码红线**：不用 `unsafe` / `static mut`、不用空循环延时、业务与驱动禁 `.unwrap()`；Task 04 起物理量用新类型表达，Task 07 起可恢复失败一律用 `Option` / `Result` 显式向上传递。
+
+### 已有 C++20 基础？（算法组一期速查映射）
+
+| C++20 概念 | Rust / 本课程对应 | 关卡 |
+|:--|:--|:--|
+| `{}` 初始化、`const` | `let` 默认不可变，显式 `mut` | Task 01 |
+| strong type（`Meters`） | newtype（`Millivolts`） | Task 04 |
+| `enum class` + `std::variant` | 带数据 `enum` + 穷尽 `match` | Task 05 |
+| move、`std::unique_ptr` | 默认移动语义与外设独占所有权 | Task 06 |
+| `std::optional` / `std::expected` | `Option` / `Result` 与 `?` 传播 | Task 07 |
+| 私有构造 + `Parse()` / Parse, don't validate | 私有字段 + `new() -> Result` / 强类型 `Command` | Task 07 / 23 |
+
+---
+
+## 下一站：二期进阶路线
+
+通关全部 32 关后，敬请期待二期，依次解锁 550 MHz 时钟树与 D-Cache/DMA 排雷、`InterruptExecutor` 抢占调度、IMU 恒温 PID 闭环、Typestate 状态机、CANFD 达妙关节电机闭环与 QSPI Flash，直至裸机启动与 C/Rust 整库重构。
+
+> 现在就从 **[Task 00.0：搭建环境、连接 DAPLink 与首次烧录](docs/00-环境与工程/00.0-环境搭建与首次烧录.md)** 开启第一关！

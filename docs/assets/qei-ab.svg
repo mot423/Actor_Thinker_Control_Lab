@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 175" width="720" height="175">
+
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", sans-serif; fill: #1e293b; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .title { font-size: 14px; font-weight: 700; fill: #0f172a; }
+    .label { font-size: 12px; fill: #334155; }
+    .small { font-size: 11px; fill: #475569; }
+    .accent { fill: #2563eb; font-weight: 600; }
+    .green { fill: #15803d; font-weight: 600; }
+    .red { fill: #dc2626; font-weight: 600; }
+    .amber { fill: #b45309; font-weight: 600; }
+  </style>
+
+  <rect x="1" y="1" width="718" height="173" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="24" y="28" class="title">正交编码器（QEI）：A/B 相相差 90°，硬件在全部边沿自动增减计数（Mode3 四倍频）</text>
+  <!-- Left: Forward -->
+  <text x="180" y="54" text-anchor="middle" class="label green">正转（A 超前 B 90° → 计数 +1）</text>
+  <text x="38" y="88" class="small mono">A</text>
+  <polyline points="55,95 85,95 85,68 145,68 145,95 205,95 205,68 265,68 265,95 315,95" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+  <text x="38" y="132" class="small mono">B</text>
+  <polyline points="55,140 115,140 115,113 175,113 175,140 235,140 235,113 295,113 295,140 315,140" fill="none" stroke="#16a34a" stroke-width="2.2"/>
+  <text x="185" y="160" text-anchor="middle" class="small">每个周期 4 次跳变：+1, +1, +1, +1</text>
+
+  <line x1="360" y1="45" x2="360" y2="160" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+
+  <!-- Right: Reverse -->
+  <text x="540" y="54" text-anchor="middle" class="label red">反转（B 超前 A 90° → 计数 -1）</text>
+  <text x="398" y="88" class="small mono">A</text>
+  <polyline points="415,95 475,95 475,68 535,68 535,95 595,95 595,68 655,68 655,95 675,95" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+  <text x="398" y="132" class="small mono">B</text>
+  <polyline points="415,140 445,140 445,113 505,113 505,140 565,140 565,113 625,113 625,140 675,140" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+  <text x="545" y="160" text-anchor="middle" class="small">每个周期 4 次跳变：-1, -1, -1, -1</text>
+
+</svg>

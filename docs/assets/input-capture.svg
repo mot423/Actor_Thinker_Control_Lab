@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 175" width="720" height="175">
+
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", sans-serif; fill: #1e293b; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .title { font-size: 14px; font-weight: 700; fill: #0f172a; }
+    .label { font-size: 12px; fill: #334155; }
+    .small { font-size: 11px; fill: #475569; }
+    .accent { fill: #2563eb; font-weight: 600; }
+    .green { fill: #15803d; font-weight: 600; }
+    .red { fill: #dc2626; font-weight: 600; }
+    .amber { fill: #b45309; font-weight: 600; }
+  </style>
+
+  <rect x="1" y="1" width="718" height="173" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="24" y="28" class="title">输入捕获（Input Capture）：边沿瞬间硬件锁存计数值 CNT → CCR</text>
+  <line x1="40" y1="110" x2="680" y2="110" stroke="#94a3b8" stroke-width="1"/>
+  <polyline points="40,110 130,110 130,58 310,58 310,110 530,110 530,58 660,58" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+  <!-- Edge markers -->
+  <circle cx="130" cy="84" r="5" fill="#16a34a"/>
+  <text x="130" y="48" text-anchor="middle" class="small green">上升沿 t1</text>
+  <circle cx="310" cy="84" r="5" fill="#dc2626"/>
+  <text x="310" y="48" text-anchor="middle" class="small red">下降沿 t2</text>
+  <circle cx="530" cy="84" r="5" fill="#16a34a"/>
+  <text x="530" y="48" text-anchor="middle" class="small green">下次上升沿 t3</text>
+  <!-- Spans -->
+  <line x1="130" y1="130" x2="310" y2="130" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="220" y="146" text-anchor="middle" class="small red">高电平脉宽 = t2.wrapping_sub(t1)</text>
+  <line x1="130" y1="156" x2="530" y2="156" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="330" y="170" text-anchor="middle" class="small accent">完整周期 = t3.wrapping_sub(t1)（1 MHz 时 1 tick = 1 μs）</text>
+
+</svg>

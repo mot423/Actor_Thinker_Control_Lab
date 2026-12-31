@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 165" width="720" height="165">
+
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", sans-serif; fill: #1e293b; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .title { font-size: 14px; font-weight: 700; fill: #0f172a; }
+    .label { font-size: 12px; fill: #334155; }
+    .small { font-size: 11px; fill: #475569; }
+    .accent { fill: #2563eb; font-weight: 600; }
+    .green { fill: #15803d; font-weight: 600; }
+    .red { fill: #dc2626; font-weight: 600; }
+    .amber { fill: #b45309; font-weight: 600; }
+  </style>
+
+  <rect x="1" y="1" width="718" height="163" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="24" y="28" class="title">UART 8N1 字节帧：发送 0x41（'A' = 0b0100_0001，低位 b0 先发）</text>
+  <!-- 12 slots x 52px starting at x=48 -->
+  <rect x="100" y="46" width="52" height="72" fill="#fee2e2"/>
+  <rect x="152" y="46" width="416" height="72" fill="#eff6ff"/>
+  <rect x="568" y="46" width="52" height="72" fill="#dcfce7"/>
+  <!-- High=60, Low=108 -->
+  <!-- Idle(1), Start(0), b0=1, b1=0, b2=0, b3=0, b4=0, b5=0, b6=1, b7=0, Stop(1), Idle(1) -->
+  <polyline points="48,60 100,60 100,108 152,108 152,60 204,60 204,108 464,108 464,60 516,60 516,108 568,108 568,60 672,60" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
+  <!-- Labels -->
+  <text x="74" y="135" text-anchor="middle" class="small">空闲</text>
+  <text x="126" y="135" text-anchor="middle" class="small red">起始 0</text>
+  <text x="178" y="135" text-anchor="middle" class="small mono accent">b0=1</text>
+  <text x="230" y="135" text-anchor="middle" class="small mono">b1=0</text>
+  <text x="282" y="135" text-anchor="middle" class="small mono">b2=0</text>
+  <text x="334" y="135" text-anchor="middle" class="small mono">b3=0</text>
+  <text x="386" y="135" text-anchor="middle" class="small mono">b4=0</text>
+  <text x="438" y="135" text-anchor="middle" class="small mono">b5=0</text>
+  <text x="490" y="135" text-anchor="middle" class="small mono accent">b6=1</text>
+  <text x="542" y="135" text-anchor="middle" class="small mono">b7=0</text>
+  <text x="594" y="135" text-anchor="middle" class="small green">停止 1</text>
+  <text x="646" y="135" text-anchor="middle" class="small">空闲</text>
+  <text x="360" y="155" text-anchor="middle" class="small">1 起始位 + 8 数据位 + 1 停止位 = 10 位/字节（115200 bps 时每位宽约 8.68 μs）</text>
+
+</svg>

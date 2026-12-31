@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 175" width="720" height="175">
+
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", sans-serif; fill: #1e293b; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .title { font-size: 14px; font-weight: 700; fill: #0f172a; }
+    .label { font-size: 12px; fill: #334155; }
+    .small { font-size: 11px; fill: #475569; }
+    .accent { fill: #2563eb; font-weight: 600; }
+    .green { fill: #15803d; font-weight: 600; }
+    .red { fill: #dc2626; font-weight: 600; }
+    .amber { fill: #b45309; font-weight: 600; }
+  </style>
+
+  <rect x="1" y="1" width="718" height="173" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="24" y="28" class="title">Embassy 协作式调度：任务在 .await 处让权，全部等待时 CPU 自动 WFE 休眠</text>
+  <!-- Labels -->
+  <text x="24" y="64" class="label accent">task A (500ms)</text>
+  <text x="24" y="106" class="label green">task B (130ms)</text>
+  <text x="24" y="148" class="label">CPU 实际状态</text>
+
+  <!-- Task A row -->
+  <line x1="130" y1="60" x2="690" y2="60" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 3"/>
+  <rect x="130" y="48" width="28" height="24" rx="4" fill="#2563eb"/>
+  <text x="144" y="64" text-anchor="middle" fill="#fff" font-size="11">A</text>
+  <text x="380" y="55" text-anchor="middle" class="small">.await 挂起 500 ms</text>
+  <rect x="610" y="48" width="28" height="24" rx="4" fill="#2563eb"/>
+  <text x="624" y="64" text-anchor="middle" fill="#fff" font-size="11">A</text>
+
+  <!-- Task B row -->
+  <line x1="130" y1="102" x2="690" y2="102" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 3"/>
+  <rect x="160" y="90" width="28" height="24" rx="4" fill="#16a34a"/>
+  <text x="174" y="106" text-anchor="middle" fill="#fff" font-size="11">B</text>
+  <rect x="290" y="90" width="28" height="24" rx="4" fill="#16a34a"/>
+  <text x="304" y="106" text-anchor="middle" fill="#fff" font-size="11">B</text>
+  <rect x="420" y="90" width="28" height="24" rx="4" fill="#16a34a"/>
+  <text x="434" y="106" text-anchor="middle" fill="#fff" font-size="11">B</text>
+  <rect x="550" y="90" width="28" height="24" rx="4" fill="#16a34a"/>
+  <text x="564" y="106" text-anchor="middle" fill="#fff" font-size="11">B</text>
+
+  <!-- CPU row -->
+  <rect x="130" y="132" width="28" height="24" rx="3" fill="#2563eb"/>
+  <rect x="160" y="132" width="28" height="24" rx="3" fill="#16a34a"/>
+  <rect x="190" y="132" width="98" height="24" rx="3" fill="#e2e8f0"/>
+  <text x="239" y="148" text-anchor="middle" class="small">WFE 休眠</text>
+  <rect x="290" y="132" width="28" height="24" rx="3" fill="#16a34a"/>
+  <rect x="320" y="132" width="98" height="24" rx="3" fill="#e2e8f0"/>
+  <text x="369" y="148" text-anchor="middle" class="small">WFE 休眠</text>
+  <rect x="420" y="132" width="28" height="24" rx="3" fill="#16a34a"/>
+  <rect x="450" y="132" width="98" height="24" rx="3" fill="#e2e8f0"/>
+  <text x="499" y="148" text-anchor="middle" class="small">WFE 休眠</text>
+  <rect x="550" y="132" width="28" height="24" rx="3" fill="#16a34a"/>
+  <rect x="580" y="132" width="28" height="24" rx="3" fill="#e2e8f0"/>
+  <rect x="610" y="132" width="28" height="24" rx="3" fill="#2563eb"/>
+  <rect x="640" y="132" width="50" height="24" rx="3" fill="#e2e8f0"/>
+
+</svg>
