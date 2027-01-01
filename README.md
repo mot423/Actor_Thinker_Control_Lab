@@ -1,7 +1,7 @@
 # Actor&Thinker 嵌入式入门训练营（Rust + Embassy）
 
 > 作者：[Blackjack200](https://github.com/Blackjack200)、[mot423](https://github.com/mot423)  
-> 硬件平台：**达妙 DM-MC-Board02（STM32H723VGT6）** + **DAPLink** ｜ 框架：**[Embassy](https://embassy.dev)**（Rust 2024）
+> 硬件平台：**达妙 DM-MC-Board02（STM32H723VGT6）** + **DAPLink** ｜ 框架：**[Embassy](https://embassy.dev)**（Rust 2024 Edition）
 
 面向零基础嵌入式学习者的 **32 关闯关式实战教程**——不灌水、不堆理论、不写过渡玩具代码，从点亮第一颗板载彩灯出发，丝滑打通 Rust 核心语法、STM32H7 全套主流外设与 Embassy 异步并发架构，最终独立构建多任务姿态与电源监控闭环系统。
 
